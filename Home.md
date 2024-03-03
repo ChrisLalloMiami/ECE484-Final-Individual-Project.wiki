@@ -4,7 +4,7 @@
 
 ### Introduction
 
-My group and I will be implementing a version of pinball using a cardboard frame. Specifically, the theme of our game will be based on the Celtic Football Club. This game will involve many several different embedded systems, but I will be developing the audio features and the on-field systems.
+My group and I will be implementing a version of pinball using a cardboard frame. Specifically, the theme of our game will be based on the Celtic Football Club. This game will involve several different embedded systems, but I will be developing the audio features and the on-field systems.
 
 ### Audio
 
