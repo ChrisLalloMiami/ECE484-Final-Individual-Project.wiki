@@ -4,12 +4,36 @@
 
 ### Introduction
 
-My group and I will be implementing a version of pinball using a cardboard frame. Specifically, the theme of our game will be based on the Celtic Football Club. This game will involve several different embedded systems, but I will be developing the audio features and the on-field systems.
+My group and I implemented a version of pinball using a cardboard frame. Specifically, the theme of our game was based on the Celtic Football Club. This game involves several different embedded systems, but I developed the audio features and the on-field systems.
+
+---
+
+**Note:** All fabrication and physical design of the project was done by Blake Rile. My role involved programming of the entire system, as well as prototyping the originally suggested system for hit detection (copper tape).
+
+---
 
 ### Audio
 
-Throughout the game, several different sounds will be outputted to the user. For example, when the player initially launches the ball, they will hear the crowd roaring. As the game goes on, crowd cheers will be heard. I will accomplish this by reading audio files from a prepared micro-SD card attached to an Arduino with a micro-SD adaptor. Audio will be outputted through speakers located in the corners of the play field.
+Throughout the game, several different sounds are played. When the user launches the ball into the goal, an announcer screams "GOAL!" When the ball strikes either the goalie or the defenders, the crowd makes a disappointed sound. Finally, when no game events are being fired, several different chants and songs from Celtics football games are played. This is achieved using a **DF Player Mini Audio Codec**, which reads MP3 files from a MicroSD card.
+
+---
 
 ### On-Field Systems
 
-In addition to audio, I will be responsible for the design of on-field systems, including their functionality as well as their communication with the overarching game system. The play field will be populated with several pop-up players. As goals are scored, more and more defenders will be raised onto the playing field using servo motors. A pop-up referee will also be introduced onto the play field at a certain number of goals. Hitting either of these will send signals to the LED system, resulting in unique flashing lights around the field. Hitting the referee with a ball will result in the reversal of the player's flipper controls. This will be accomplished using two thinly separated pieces of copper tape. When struck with a metal ball, a path of conductivity will be created, allowing a signal to be sent to the main system.
+In addition to audio, I designed the on-field systems, including the programming of the movement of the defense (goalie and defenders), hit detection, and the overarching game system.
+
+#### Game System
+
+The design of the overarching game system consisted of communicating data between two Arduino Unos (which handle stepper motor logic) and an Arduino Mega (which handles game logic, hit detection, audio, and display).
+
+As mentioned previously, the Arduino Mega plays specific sounds depending on which objects on the field are hit and plays songs otherwise. Additionally, if a goal is scored, the user earns 100 points and a goal. If the goalie is hit, the user loses 15 points. If the defenders are hit, the user loses 10 points. These changes are recorded on an I2C liquid crystal display (LCD).
+
+When the first goal is scored, the Arduino Mega sends a signal to the first Arduino Uno, handling the goalie's stepper motor. This signal tells the Arduino Uno to begin running the stepper motor and to raise the servo that the goalie is attached to when safe to do so. When the third goal is scored, the same process is applied to the second Arduino Uno, handling the defender's stepper motor and servo.
+
+#### Movement of Defense
+
+The movement of each set of defenders is controlled by a stepper motor, which runs a conveyor belt. The conveyor belt moves a servo with a wooden figure attached across the play field. The movement of the defense was achieved with the **AccelStepper** library, allowing for non-linear movement of the stepper motor, crucial for avoiding stalling. When initially prompted to move, the stepper motor slowly homes toward a switch, mounted on the rear of the play field. When this switch is activated, an interrupt triggers to set this as the new zero position. Next, the stepper runs a fixed number of steps to the end of its rail. Then, it returns to its previously-set zero position. Finally, the motor will slowly home in the same direction until the switch is activated again, allowing the process to repeat. By setting a new zero position every time the motor completes a cycle, any inaccuracies in the motor are avoided.
+
+#### Hit Detection
+
+Hit detection was used on the play field to trigger events (audio, pop-ups, etc.). This system was implemented through the use of two perpendicular layers of copper tape. One layer was injected with 5 volts, while the other layer was attached to a digital input on the Arduino Mega through a pull-down resistor. An interrupt was then attached to this pin, and a non-yielding debounce was applied to avoid triggering events multiple times per hit. When the metal ball came in contact with both layers of tape, the 5 volt signal flowed to the digital input for reading.
