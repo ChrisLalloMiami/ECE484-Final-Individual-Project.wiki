@@ -1,4 +1,4 @@
-# ECE484 Final Individual Project Proposal
+# ECE484 Final Individual Project
 
 ## Audio and On-Field Systems - Chris Lallo
 
