@@ -13,6 +13,7 @@ My group and I implemented a version of pinball using a cardboard frame. Specifi
 ---
 
 ![image](https://github.com/ChrisLalloMiami/ECE484-Final-Individual-Project/assets/118037135/71aa91e7-2a9d-428c-a7cb-17df6d50d932)
+![image](https://github.com/ChrisLalloMiami/ECE484-Final-Individual-Project/assets/118037135/bd90eac9-445c-4f63-8fee-2233b01f2487)
 
 ---
 
