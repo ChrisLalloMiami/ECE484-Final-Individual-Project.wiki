@@ -12,8 +12,10 @@ My group and I implemented a version of pinball using a cardboard frame. Specifi
 
 ---
 
-![image](https://github.com/ChrisLalloMiami/ECE484-Final-Individual-Project/assets/118037135/71aa91e7-2a9d-428c-a7cb-17df6d50d932)
-![image](https://github.com/ChrisLalloMiami/ECE484-Final-Individual-Project/assets/118037135/bd90eac9-445c-4f63-8fee-2233b01f2487)
+<p align="center">
+<img src="https://github.com/ChrisLalloMiami/ECE484-Final-Individual-Project/assets/118037135/810a6765-e1dd-4360-a01b-92ed8cbd95cb">
+<img src="https://github.com/ChrisLalloMiami/ECE484-Final-Individual-Project/assets/118037135/a4c4c02a-a182-45f3-bc2d-9cc220de8f5c"
+</p>
 
 ---
 
@@ -45,7 +47,7 @@ Hit detection was used on the play field to trigger events (audio, pop-ups, etc.
 
 ---
 
-### Struggles
+### Struggles and Solutions
 
 Throughout this project, there were several issues I faced, which were fairly difficult to solve.
 
