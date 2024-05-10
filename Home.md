@@ -25,6 +25,13 @@ Below are images of the entire pinball game (left), as well as the underside of 
 
 Throughout the game, several different sounds are played. When the user launches the ball into the goal, an announcer screams "GOAL!" When the ball strikes either the goalie or the defenders, the crowd makes a disappointed sound. Finally, when no game events are being fired, several different chants and songs from Celtics football games are played. This is achieved using a **DF Player Mini Audio Codec**, which reads MP3 files from a MicroSD card.
 
+The DF Mini was attached to a 3 watt speaker via **SPK_1** and **SPK_2** and powered by 5 volts through **VCC**. It was then controlled serially through the **RX** and **TX** pins, which simply route to digital outputs on the Arduino Mega.
+
+<p align="center">
+<img src="https://github.com/ChrisLalloMiami/ECE484-Final-Individual-Project/assets/118037135/55139263-4036-47da-8a21-a0a613508aee">
+<img src="https://github.com/ChrisLalloMiami/ECE484-Final-Individual-Project/assets/118037135/0ace3462-5a09-4dc8-984e-dceca84a0064">
+</p>
+
 ---
 
 ### On-Field Systems
@@ -47,6 +54,9 @@ The movement of each set of defenders is controlled by a stepper motor, which ru
 
 Hit detection was used on the play field to trigger events (audio, pop-ups, etc.). This system was implemented through the use of two perpendicular layers of copper tape. One layer was injected with 5 volts, while the other layer was attached to a digital input on the Arduino Mega through a pull-down resistor. An interrupt was then attached to this pin, and a non-yielding debounce was applied to avoid triggering events multiple times per hit. When the metal ball came in contact with both layers of tape, the 5 volt signal flowed to the digital input for reading.
 
+![image](https://github.com/ChrisLalloMiami/ECE484-Final-Individual-Project/assets/118037135/bc27814a-adad-4761-a211-2fe9530344fa)
+
+
 ---
 
 ### Struggles and Solutions
@@ -62,3 +72,11 @@ As a result, the best way to wait for a track to finish playing is simply to kno
 #### Hit Detection with Copper Tape - Improving Accuracy
 
 Despite being a fairly straightforward idea, capturing contact with the copper tape method became an issue. In the prototyping stage, it was quickly apparent that a pull-down resistor was necessary for clearly discerning between logic HIGHs and LOWs. After implementing this design in this stage, it seemed the system was working. Upon implementing it into the entire design, however, it was quite inaccurate in detecting hits. I eventually came to the conclusion that the ball needed to be held in contact with both pieces of tape for more time. This was accomplished by thickening the layers and adding buffers beneath them, allowing for the absorption of impact.
+
+---
+
+### References
+
+* [DF Player Mini Documentation](https://wiki.dfrobot.com/DFPlayer_Mini_SKU_DFR0299)
+* [AccelStepper Documentation](https://www.airspayce.com/mikem/arduino/AccelStepper/)
+* [I2C LCD Library](https://github.com/johnrickman/LiquidCrystal_I2C)
