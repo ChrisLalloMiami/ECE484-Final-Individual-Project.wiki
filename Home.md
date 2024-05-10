@@ -12,6 +12,11 @@ My group and I implemented a version of pinball using a cardboard frame. Specifi
 
 ---
 
+![image](https://github.com/ChrisLalloMiami/ECE484-Final-Individual-Project/assets/118037135/9a9f8f6d-9752-403a-abe7-a193feb65ec9)
+![image](https://github.com/ChrisLalloMiami/ECE484-Final-Individual-Project/assets/118037135/6f12e308-76f2-49dd-a45d-1fcf8127c7db)
+
+---
+
 ### Audio
 
 Throughout the game, several different sounds are played. When the user launches the ball into the goal, an announcer screams "GOAL!" When the ball strikes either the goalie or the defenders, the crowd makes a disappointed sound. Finally, when no game events are being fired, several different chants and songs from Celtics football games are played. This is achieved using a **DF Player Mini Audio Codec**, which reads MP3 files from a MicroSD card.
