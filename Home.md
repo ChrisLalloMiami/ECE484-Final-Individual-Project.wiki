@@ -8,7 +8,7 @@ My group and I implemented a version of pinball using a cardboard frame. Specifi
 
 ---
 
-**Note:** All fabrication and physical design of the project was done by Blake Rile. My role involved programming of the entire system, as well as prototyping the originally suggested system for hit detection (copper tape).
+**Note:** All fabrication and physical design of the project was done by Blake Rile. My role involved programming of the entire system, prototyping the originally suggested system for hit detection (copper tape), and modeling various components (like microcontroller standoffs).
 
 ---
 
