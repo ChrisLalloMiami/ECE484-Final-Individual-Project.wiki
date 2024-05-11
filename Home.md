@@ -54,7 +54,9 @@ When the first goal is scored, the Arduino Mega sends a signal to the first Ardu
 
 The movement of each set of defenders is controlled by a stepper motor, which runs a conveyor belt. The conveyor belt moves a servo with a wooden figure attached across the play field. The movement of the defense was achieved with the **AccelStepper** library, allowing for non-linear movement of the stepper motor, crucial for avoiding stalling. When initially prompted to move, the stepper motor slowly homes toward a safety switch, mounted on the rear of the play field. When this switch is activated, an interrupt triggers to set this as the new zero position. Next, the stepper runs a fixed number of steps to the end of its rail. Then, it returns to its previously-set zero position. Finally, the motor will slowly home in the same direction until the switch is activated again, allowing the process to repeat. By setting a new zero position every time the motor completes a cycle, any inaccuracies in the motor are avoided.
 
-![](https://github.com/ChrisLalloMiami/ECE484-Final-Individual-Project/blob/main/Media/MovementOfDefense.gif)
+<p align="center">
+<img src="https://github.com/ChrisLalloMiami/ECE484-Final-Individual-Project/blob/main/Media/Defense.gif">
+</p>
 
 #### Hit Detection
 
