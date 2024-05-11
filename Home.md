@@ -12,7 +12,7 @@ My group and I implemented a version of pinball using a cardboard frame. Specifi
 
 ---
 
-Below are images of the entire pinball game (left), as well as the underside of the play field (right). For a picture highlighting the relevant components of the design, see the appendix.
+Below are images of the entire pinball game (left), as well as the underside of the play field (right). For a picture highlighting the relevant components of the design, see the [appendix](https://github.com/ChrisLalloMiami/ECE484-Final-Individual-Project/wiki#detailed-underside-view).
 
 <p align="center">
 <img src="https://github.com/ChrisLalloMiami/ECE484-Final-Individual-Project/assets/118037135/810a6765-e1dd-4360-a01b-92ed8cbd95cb" height=35% width=35%>
