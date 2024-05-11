@@ -85,6 +85,12 @@ Despite being a fairly straightforward idea, capturing contact with the copper t
 
 ---
 
+### Video Demonstration
+
+A short video demonstrating the aforementioned features can be found [here](https://www.youtube.com/shorts/AGOSfGL_rGc)
+
+---
+
 ### Appendix
 
 #### Detailed Underside View
